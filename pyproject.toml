@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fx-rl-tickstate"
+version = "0.1.0"
+description = "RL trading research with FX tick-image state and bid/ask execution model."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "rl_trading contributors" }]
+dependencies = [
+  "gymnasium>=0.29",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=16",
+  "pydantic>=2.7",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit>=3.8",
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+train = [
+  "torch>=2.2",
+  "stable-baselines3>=2.3",
+  "tensorboard>=2.15",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fx_rl"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

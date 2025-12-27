@@ -1,0 +1,11 @@
+state:
+  tick_image:
+    lookback_seconds: 7200
+    time_bins: 120                # e.g., 1-minute bins over 2h
+    price_bins: 64
+    price_range_pips: 20.0        # +/- pips around reference mid
+    normalize: "count"            # "count" -> density-like; "none" -> raw counts
+  context_vector:
+    include_position: true
+    include_spread_pips: true
+    include_time_of_day: true     # sin/cos UTC

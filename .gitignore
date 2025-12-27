@@ -1,0 +1,62 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pre-commit-cache/
+.coverage
+htmlcov/
+
+# venvs
+.venv/
+venv/
+.python-version
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# notebooks
+.ipynb_checkpoints/
+
+# logs/runs/artifacts
+runs/
+artifacts/
+logs/
+
+# data (keep only small schema/sample)
+data/raw/
+data/processed/
+*.csv
+*.parquet
+
+# env vars
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.xlsm
+*.xlsb
+*.xlsm
+*.xlsb
+*.docx
+*.doc
+*.docm
+*.docb
+*.dotx
+*.dotm
+*.dotb
+*.dot
+*.dotx
+*.dotm
+*.dotb
+*.dot
