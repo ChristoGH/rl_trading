@@ -1,0 +1,44 @@
+---
+description: Tick data exploration + schema normalization rules (MT5 CSV -> canonical timestamp/bid/ask).
+globs:
+  - "src/fx_rl/**"
+  - "data/schema/**"
+  - "scripts/**"
+---
+
+## Canonical tick schema (internal)
+
+- Use `timestamp` (UTC), `bid`, `ask` as the canonical internal representation.
+- See `data/schema/ticks_schema.md` for the contract and examples.
+- `timestamp` should be `datetime64[ns, UTC]` when loaded into pandas.
+
+## Common raw CSV format: MT5 export
+
+We have local raw tick files like `data/EURUSD_Ticks_2024.01.01_2024.12.31.csv` in MT5-style schema:
+
+- `Time (EET)`, `Ask`, `Bid`, `AskVolume`, `BidVolume`
+
+When ingesting:
+
+- Map `Time (EET)` -> `timestamp`
+- Map `Bid` -> `bid`
+- Map `Ask` -> `ask`
+- Ignore volume columns unless you have a validated interpretation
+
+Prefer using `src/fx_rl/data/load_ticks.py:load_ticks_mt5_csv()` for this mapping.
+
+## Timezone / DST caveat
+
+MT exports often label the time column as “EET”. If the dataset spans DST (EEST), a fixed offset
+timezone can be wrong. Prefer a real tz database name (for example `Europe/Athens`) when needed,
+then convert to UTC.
+
+## Exploring huge CSVs
+
+Avoid loading 1GB+ CSVs fully in editors or notebooks just to inspect them.
+
+Use the streaming CLI in `src/fx_rl/train/explore.py`:
+
+- Prints header + head rows without reading the full file.
+- Can scan the first N rows for a quick min/max time estimate (`--sample-rows`).
+- `--tail` is available but performs a full scan (slow).
